@@ -36,15 +36,36 @@ service-instance toVL100
 encapsulation dot1q 100
 rewrite pop 1
 connect ip interface vl100
-(Должны быть надпись : interface vl100 )
 ex
 service-instance toVL200
 encapsulation dot1q 200
 rewrite pop 1
 connect ip interface vl200
 ex
-(Должна быть надпись vl200)
 то же самое, только vl999
 do sho run
 ex
 ip route 0.0.0.0/0 172.16.4.1
+на эхо роутере Br-Rtr
+Прописываем:
+int ISP
+ip add 172.16.5.2/28
+ip nat out
+int BRNET
+ip add 192.168.20.1/27
+ip nat ins
+port te0
+service-instance toISP
+encapsulation untagged
+connect ip interface ISP
+(Надпись:Interface ISP) 
+ex
+ex
+port te1
+service-instance toBRNET
+encapsulation untagged
+connect ip interface BRNET
+(Надпись: interface BRNET)
+ do sho run
+ex
+ip route 0.0.0.0/0 172.16.5.1
