@@ -1,0 +1,6 @@
+1: задаём именна 
+hostnamectl set-hostname:
+hostname (эхо)
+sudo su
+En 
+conf t
