@@ -69,3 +69,12 @@ connect ip interface BRNET
  do sho run
 ex
 ip route 0.0.0.0/0 172.16.5.1
+мы идём на ISP и смотрим скачанное, и пишем :
+nano /etc/sysctl.conf
+(Внутри) net.ipv4.ip_forward = 1
+sysctl -p
+iptables -F
+iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
+iptables-save > /etc/sysconfig/iptables
+Переходим на эхо и проверяем работу инета. 
+do ping 8.8.8.8
