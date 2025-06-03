@@ -165,7 +165,23 @@ dhcp-server 1
 int vl200
  ip nat pool NATPOOL 192.168.100.1-192.168.100.60, 192.168.200.1-192.168.200.14
 ip nat source dynamic inside-to-outside pool NATPOOL overload 172.16.4.2
+hq_srv:и проверям инет
+Тут же пишем: dnf install bind -y
+br_rtr: ip nat pool NATPOOL 192.168.20.1-192.168.20.30
+ip nat source dynamic inside-to-outside pool NATPOOL overload 172.16.5.2
+br_srv: ping 8.8.8.8
+hq_srv: nano /etc/named.conf
+(Внутри) удаляем port 53 и пишем внутри скобки 192.168.100.5; удаляем строку ipv6(on-v6)
+Там где allow-query в скобки пишем any(удалив local host)
+Ниже добавляем allow-recursion { any; };
+Там где validation убираем yes и пишем  no
+Выше на одну добавляем forwarders {8.8.8.8; };
+zone "au-team.irpo" {
+               type master;
+               file "au-team.irpo";
+};
 
-
-
-
+zone "168.192.in-addr.arpa" {
+                 type master;
+                 file "168.192.zone";
+};
