@@ -109,6 +109,50 @@ nano /etc/ssh/sshd_config
 nano /opt/banner
 (Внутри) Authorized acces only
 systemctl restart sshd
+Тоже самое на Br_srv(начать после айпи br-srv)
+После на hq_rtr : int tunnel.0
+ip add 10.10.10.1/30
+ip tunnel 172.16.4.2 172.16.5.2 mode gre
+ ( надпись tunnel.0 up)
+Тоже самое на Br_rtr
+Только меняем ip add 10.10.10.2/30
+ip tunnel 172.16.5.2 172.16.4.2
+Hq_rtr: router ospf 1
+netw 10.10.10.0/30 area 0
+netw 192.168.100.0/26 area 0
+netw 192.168.200.0/28 area 0
+netw 192.168.99.0/29 area 0
+passive-interface default
+no passive-interface tunnel.0
+area 0 authentication
+int tunnel.0
+ip ospf authentication-key P@ssw0rd
+Br_rtr : router ospf 1
+netw 10.10.10.0/30 area 0
+netw 192.168.20.1/27 area 0
+passive-interface default
+no passive-interface tunnel.0
+area 0 authentication
+int tunnel.0
+ip ospf authentication-key P@ssw0rd
+do sho ip ro
+do ping 192.168.100.5
+Далее hq_rtr: ip pool DHCPPOOL 192.168.200.1-192.168.200.14
+dhcp-server 1
+pool DHCPPOOL 1
+mask 255.255.255.240
+gateway 192.168.200.1
+dns 192.168.100.5
+domain-name au-team.irpo
+ex
+exit
+int vl200
+dhcp-server 1
+Далее на Hq-cli: nmtui перезагрузить сеть
+Далее на Hq_Rtr:
+int vl200
+ ip nat pool NATPOOL 192.168.100.1-192.168.100.60, 192.168.200.1-192.168.200.14
+ip nat source dynamic inside-to-outside pool NATPOOL overload 172.16.4.2
 
 
 
