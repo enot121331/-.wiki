@@ -102,3 +102,14 @@ getenforce
 (Надпись permissive)
 nano /etc/ssh/sshd_config
 (Внутри): под sshd: Banner /opt/banner
+(Внутри) : port 2024 поменять
+(Внутри) : под listen: AllowUsers sshuser
+(Внутри) стираем prohibit-password и пишем yes
+(Внутри) maxAuthTries 6 на 2 меняем
+nano /opt/banner
+(Внутри) Authorized acces only
+systemctl restart sshd
+
+
+
+
