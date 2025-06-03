@@ -231,6 +231,15 @@ hq-srv.au-team.irpo
 hq-cli
 Далее идём на hq-cli
 ping hq-rtr.au-team.irpo
-
-
+Идём на Br-srv: nmtui dns сервера добавляем 192.168.100.5 и домены поиска au-team.irpo
+ping br-rtr.au-team.irpo
+Далее на br-rtr: ip domain-name au-team.irpo
+ip domain-lookup
+ip name-server 192.168.100.5
+do ping hq-srv.au-team.irpo
+Далее на hq-srv: проверяем и входим в учетку ssh sshuser@192.168.20.2 -p 2024
+На ISP пишем : systemctl enable --now iptables.service
+На hq-srv: systemctl enable -- now named.service
+Устанавливаем везде время: timedatectl set-timezone Europe/Moscow
+На эхо ntp timezone utc+3
 
