@@ -78,3 +78,11 @@ iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
 iptables-save > /etc/sysconfig/iptables
 Переходим на эхо и проверяем работу инета. 
 do ping 8.8.8.8
+Переходим на vSW: 
+ovs-vsctl add-br SW
+ovs-vsctl add-port SW eth0 trunk=100,200,999
+ovs-vsctl add-port SW eth1 tag=100
+ovs-vsctl add-port SW eth2 tag=200
+nano /etc/network/interfaces
+(Внутри) : поменять dhcp на manual 
+И сделать 2 такие записи, но eth1, eth2
