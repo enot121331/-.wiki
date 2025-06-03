@@ -86,3 +86,19 @@ ovs-vsctl add-port SW eth2 tag=200
 nano /etc/network/interfaces
 (Внутри) : поменять dhcp на manual 
 И сделать 2 такие записи, но eth1, eth2
+Чтобы перезагрузить network, прописать  :   /etc/init.d/networking restart
+Результат должен быть eht0 ok eth1-2 ok
+Ставим айпишник на hq_srv:
+192.168.100.5/26
+Шлюз: 192.168.100.1
+Айпишник на br_srv:
+192.168.20.2/27
+Шлюз: 192.168.20.1
+После проходим на hq_srv :
+nano /etc/sysconfig/selinux
+(Внутри) вместе enconfig, permissive
+setenforce 0
+getenforce
+(Надпись permissive)
+nano /etc/ssh/sshd_config
+(Внутри): под sshd: Banner /opt/banner
