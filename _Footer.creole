@@ -79,6 +79,18 @@ iptables-save > /etc/sysconfig/iptables
 Переходим на эхо и проверяем работу инета. 
 do ping 8.8.8.8
 Переходим на vSW: 
+Создаём пользаков:
+Hq_rtr: username net_admin
+password P@ssw0rd
+role admin
+Br_rtr: тоже самое
+Hq_srv: useradd sshuser
+passwd sshuser
+P@ssw0rd
+usermod sshuser -u 1010
+nano /etc/sudoers
+(внутри) листаем вниз, строчку #wheel убираем и пишем sshuser
+На br_srv тоже самое
 ovs-vsctl add-br SW
 ovs-vsctl add-port SW eth0 trunk=100,200,999
 ovs-vsctl add-port SW eth1 tag=100
